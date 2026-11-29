@@ -1,72 +1,143 @@
-# Simulação de Ataques de Força Bruta com Medusa e Kali Linux
+# 🛡️ PROJETO MEDUSA
+### Auditoria de Segurança e Análise de Vulnerabilidades
 
-## Sobre o projeto
+![Linux](https://img.shields.io/badge/OS-Kali_Linux-blue?logo=kalilinux)
+![Security](https://img.shields.io/badge/Focus-Cybersecurity-red)
+![Tools](https://img.shields.io/badge/Tools-Nmap%20%7C%20Nikto%20%7C%20DVWA-green)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-success)
 
-Este projeto foi desenvolvido como desafio prático da DIO.me, utilizando Kali Linux e Metasploitable 2 em um ambiente virtualizado e isolado.
+## 📌 Sobre o projeto
 
-O objetivo é estudar técnicas de auditoria de segurança, identificar configurações inadequadas e documentar os resultados obtidos.
+O Projeto Medusa é um laboratório prático de auditoria de segurança desenvolvido com Kali Linux e Metasploitable2.
 
-## Ambiente utilizado
+O objetivo é identificar serviços expostos, analisar configurações inseguras, executar testes controlados de vulnerabilidade e documentar os resultados encontrados.
 
-- Kali Linux
-- Metasploitable 2
-- Oracle VirtualBox
-- Rede Host-Only
-- Medusa
-- Nmap
-- SMBClient
-- DVWA
+O projeto foi desenvolvido em ambiente laboratorial isolado, com finalidade educacional.
 
-## Cenários estudados
+## 🎯 Objetivos
 
-### 1. FTP
-- Reconhecimento do serviço.
-- Análise em ambiente de laboratório.
-- Registro dos resultados.
-- Documentação das recomendações de segurança.
+- Realizar reconhecimento de rede.
+- Identificar portas e serviços ativos.
+- Analisar serviços e versões.
+- Identificar vulnerabilidades em aplicações web.
+- Executar testes controlados de segurança.
+- Registrar evidências técnicas.
+- Documentar recomendações de correção.
 
-### 2. SMB
-- Identificação das portas 139 e 445.
-- Reconhecimento dos compartilhamentos.
-- Identificação das informações do Samba.
-- Análise da autenticação anônima.
+## 🖥️ Ambiente utilizado
 
-### 3. DVWA
-- Acesso à aplicação web.
-- Configuração do nível de segurança.
-- Identificação do formulário de autenticação.
-- Documentação do módulo Brute Force.
+| Componente | Descrição |
+|---|---|
+| Sistema operacional | Kali Linux |
+| Máquina de testes | Metasploitable2 |
+| IP do laboratório | 192.168.56.102 |
+| Aplicação web | DVWA |
+| Repositório | GitHub |
 
-## Estrutura do projeto
+## 🧰 Ferramentas utilizadas
+
+| Ferramenta | Finalidade |
+|---|---|
+| Nmap | Reconhecimento e enumeração |
+| Nikto | Análise de segurança HTTP |
+| cURL | Inspeção de respostas HTTP |
+| DVWA | Testes de vulnerabilidades web |
+| Git | Controle de versão |
+| GitHub | Armazenamento e documentação |
+
+## 🔎 Atividades realizadas
+
+### 1. Reconhecimento e enumeração
+
+Identificação do host, portas abertas e serviços disponíveis.
+
+Portas identificadas:
+
+- 21 — FTP
+- 22 — SSH
+- 23 — Telnet
+- 25 — SMTP
+- 53 — DNS
+- 80 — HTTP
+- 111 — RPCBind
+
+### 2. Análise HTTP
+
+Identificação de tecnologias, diretórios expostos, métodos HTTP e configurações potencialmente inseguras.
+
+### 3. SQL Injection
+
+Teste controlado na aplicação DVWA, demonstrando a possibilidade de manipulação de consultas SQL.
+
+### 4. XSS Reflected
+
+Teste de execução de JavaScript por meio de entrada refletida pela aplicação.
+
+### 5. XSS Stored
+
+Teste de armazenamento de conteúdo JavaScript em formulário de comentários, com execução posterior na exibição da página.
+
+### 6. Análise FTP e SMB
+
+Reconhecimento dos serviços e documentação dos resultados obtidos no ambiente de laboratório.
+
+## 📁 Estrutura do projeto
 
 ```text
 projeto-medusa/
+│
 ├── README.md
+├── RELATORIO_FINAL.md
+│
 ├── docs/
+│   ├── docs-teste-dvwa.md
+│   ├── docs-teste-ftp.md
+│   └── docs-teste-smb.md
+│
 ├── evidencias/
+│   ├── auditoria-http.txt
+│   ├── http-metodos.txt
+│   ├── nikto-http.txt
+│   ├── nmap-servicos.txt
+│   ├── nmap-smb.txt
+│   ├── reconhecimento.txt
+│   ├── reconhecimento-smb.txt
+│   ├── resultado-ftp.txt
+│   ├── sql-injection-dvwa.txt
+│   ├── xss-reflected.txt
+│   └── xss-stored.txt
+│
 ├── images/
+│
 └── wordlists/
 ```
 
-## Evidências
+## 🛡️ Recomendações de segurança
 
-As capturas de tela e os resultados dos testes estão organizados nas pastas `images/` e `evidencias/`.
+- Utilizar consultas SQL parametrizadas.
+- Implementar validação e sanitização de entradas.
+- Aplicar codificação de saída contra XSS.
+- Desabilitar serviços e acessos desnecessários.
+- Atualizar sistemas e serviços legados.
+- Restringir acesso a diretórios e informações sensíveis.
+- Implementar cabeçalhos HTTP de segurança.
 
-## Recomendações de segurança
+## 📊 Resultados
 
-- Utilizar senhas fortes.
-- Implementar mecanismos de bloqueio de tentativas.
-- Restringir acessos anônimos.
-- Manter serviços atualizados.
-- Monitorar eventos de autenticação.
-- Aplicar controles de acesso adequados.
+O laboratório permitiu identificar e demonstrar vulnerabilidades de SQL Injection e Cross-Site Scripting, além de serviços expostos e configurações potencialmente inseguras.
 
-## Conclusão
+As evidências e os resultados detalhados estão disponíveis no diretório `evidencias/` e no relatório técnico final.
 
-O projeto proporcionou conhecimentos práticos sobre reconhecimento de serviços, auditoria de autenticação e identificação de configurações inseguras.
+## 📚 Documentação
 
-Todos os testes foram realizados em ambiente virtualizado e isolado, com finalidade exclusivamente educacional.
+Consulte o arquivo [RELATORIO_FINAL.md](RELATORIO_FINAL.md) para conhecer a metodologia, os resultados e as recomendações da auditoria.
+
+## ⚠️ Aviso legal
+
+Este projeto foi desenvolvido exclusivamente para fins educacionais, em ambiente de laboratório controlado.
+
+Não utilize as técnicas apresentadas contra sistemas, redes ou aplicações sem autorização expressa.
 
 ---
 
-Projeto desenvolvido como desafio prático da DIO.me.
+**Projeto Medusa — Estudos práticos em Cybersecurity e Pentest.**
