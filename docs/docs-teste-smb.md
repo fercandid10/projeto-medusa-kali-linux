@@ -47,33 +47,38 @@ Foram identificados os seguintes compartilhamentos:
 
 O Nmap identificou as portas 139 e 445 abertas.
 
-Informações adicionais:
+## 6. Análise de segurança
 
-- Sistema operacional identificado: Unix.
+A auditoria identificou que o serviço SMB aceita conexões anônimas, permitindo a enumeração de compartilhamentos sem autenticação convencional.
+
+**Informações identificadas:**
+- Sistema operacional: Unix.
 - Serviço Samba: versão 3.0.20-Debian.
 - Nome do computador: metasploitable.
 - Domínio: localdomain.
+- Portas identificadas: 139 e 445.
 
-## 6. Análise de segurança
+A configuração pode facilitar o reconhecimento da infraestrutura e a exposição de informações internas. A extensão do acesso aos arquivos depende das permissões configuradas em cada compartilhamento.
 
-A aceitação de consultas anônimas merece avaliação, pois pode permitir a exposição de informações sobre compartilhamentos de rede.
+## 7. Recomendações de segurança
 
-Recomendações:
-
-- Restringir acessos anônimos quando não forem necessários.
-- Aplicar controle de acesso aos compartilhamentos.
-- Utilizar autenticação adequada.
+- Desabilitar o acesso anônimo quando não for necessário.
+- Exigir autenticação para acessar compartilhamentos.
+- Aplicar permissões individuais aos usuários.
+- Restringir o acesso às portas 139 e 445.
+- Monitorar conexões e tentativas de acesso não autorizado.
 - Manter o Samba atualizado.
-- Monitorar acessos e tentativas de autenticação.
 
-## 7. Evidências
+## 8. Evidências
 
 - evidencias/reconhecimento-smb.txt
 - evidencias/nmap-smb.txt
 - images/teste-smb.png
 
-## 8. Conclusão
+## 9. Conclusão
 
-O reconhecimento identificou compartilhamentos SMB disponíveis e confirmou a aceitação de consulta anônima no ambiente de laboratório.
+O teste demonstrou que o serviço SMB do Metasploitable 2 permite conexão anônima e enumeração de compartilhamentos.
 
-Os resultados demonstram a importância de configurar corretamente permissões, autenticação e exposição de serviços de compartilhamento.
+Os resultados evidenciam a importância de configurar corretamente as permissões, autenticação e exposição dos serviços de rede.
+
+**Observação:** Teste realizado exclusivamente em ambiente laboratorial controlado.
