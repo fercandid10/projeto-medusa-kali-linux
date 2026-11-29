@@ -1,0 +1,17 @@
+PROJETO MEDUSA - EVIDENCIA XSS STORED
+
+Alvo: 192.168.56.102
+Aplicacao: DVWA 1.0.7
+Vulnerabilidade: Cross-Site Scripting Stored
+
+Campo Name: Medusa
+
+Payload:
+<script>alert('Medusa Stored')</script>
+
+Resultado:
+O navegador exibiu o alerta Medusa Stored
+após o envio do comentário.
+
+Conclusao:
+XSS Stored confirmado.
