@@ -1,0 +1,15 @@
+PROJETO MEDUSA - EVIDENCIA XSS REFLECTED
+
+Alvo: 192.168.56.102
+Aplicacao: DVWA 1.0.7
+Vulnerabilidade: Cross-Site Scripting (Reflected)
+
+Payload utilizado:
+<script>alert('Medusa')</script>
+
+Resultado:
+O navegador executou o JavaScript
+e exibiu uma janela de alerta com a mensagem Medusa.
+
+Conclusao:
+Vulnerabilidade XSS Reflected confirmada.
